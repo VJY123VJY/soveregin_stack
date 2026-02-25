@@ -1,0 +1,37 @@
+C:\Users\Admin\AppData\Local\Programs\Python\Python312\Lib\site-packages\jwt\api_jwt.py:153: InsecureKeyLengthWarning: The HMAC key is 11 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+  return self._jws.encode(
+C:\Users\Admin\Desktop\Sovereign Stack\day1_hardening_test.py:75: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "iat": datetime.datetime.utcnow() - datetime.timedelta(hours=2),
+C:\Users\Admin\Desktop\Sovereign Stack\day1_hardening_test.py:76: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "exp": datetime.datetime.utcnow() - datetime.timedelta(hours=1)
+C:\Users\Admin\Desktop\Sovereign Stack\day1_hardening_test.py:92: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  "exp": datetime.datetime.utcnow() + datetime.timedelta(hours=1)
+--- Running Test: Happy Path (Trust Boundary Verification) ---
+[+] Obtained valid token from Core
+[+] Bridge successfully validated RS256 token
+[+] Flow successfully ingested telemetry
+Result: SUCCESS
+
+--- Running Test: Algorithm Downgrade (HS256 Attack) ---
+[+] Bridge successfully blocked HS256 algorithm
+Result: SUCCESS
+
+--- Running Test: Expired Token Handling ---
+[+] Bridge successfully rejected expired token
+Result: SUCCESS
+
+--- Running Test: Missing Audience Enforcement ---
+[+] Bridge successfully rejected token without audience
+Result: SUCCESS
+
+--- Running Test: Identity Spoofing Prevention ---
+[+] Flow successfully blocked identity spoofing (Origin/Sub mismatch)
+Result: SUCCESS
+
+--- Running Test: Tamper-Evident Ledger Integrity ---
+[+] Chain integrity verified for clean data
+[+] Tamper detection system successfully alerted on payload modification
+Result: SUCCESS
+
+
+ALL SECURITY BOUNDARIES VERIFIED.
